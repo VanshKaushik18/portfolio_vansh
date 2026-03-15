@@ -7,440 +7,91 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
-    --bg: #0a0a0f;
-    --bg2: #111118;
-    --bg3: #18181f;
-    --border: rgba(255,255,255,0.08);
-    --border-hover: rgba(255,255,255,0.18);
-    --text: #f0eff5;
-    --muted: #7a7990;
-    --accent: #7f6dfc;
-    --accent2: #c084fc;
+    --bg: #0a0a0f; --bg2: #111118; --bg3: #18181f;
+    --border: rgba(255,255,255,0.08); --border-hover: rgba(255,255,255,0.18);
+    --text: #f0eff5; --muted: #7a7990;
+    --accent: #7f6dfc; --accent2: #c084fc;
     --accent-glow: rgba(127,109,252,0.18);
-    --green: #4ade80;
-    --card-bg: rgba(255,255,255,0.03);
+    --green: #4ade80; --card-bg: rgba(255,255,255,0.03);
   }
-
   html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    overflow-x: hidden;
-    line-height: 1.6;
-  }
-
-  /* NOISE TEXTURE OVERLAY */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.5;
-  }
-
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.2rem 3rem;
-    background: rgba(10,10,15,0.8);
-    backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-logo {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: 1.2rem;
-    letter-spacing: -0.02em;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; line-height: 1.6; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 0; opacity: 0.5; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 3rem; background: rgba(10,10,15,0.8); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   .nav-links { display: flex; gap: 2rem; list-style: none; }
-  .nav-links a {
-    font-size: 0.88rem;
-    color: var(--muted);
-    text-decoration: none;
-    letter-spacing: 0.04em;
-    transition: color 0.2s;
-  }
+  .nav-links a { font-size: 0.88rem; color: var(--muted); text-decoration: none; letter-spacing: 0.04em; transition: color 0.2s; }
   .nav-links a:hover { color: var(--text); }
-
-  /* SECTIONS */
   section { position: relative; z-index: 1; }
-
-  /* HERO */
-  #hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 8rem 3rem 4rem;
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.78rem;
-    letter-spacing: 0.1em;
-    color: var(--accent);
-    text-transform: uppercase;
-    border: 1px solid rgba(127,109,252,0.3);
-    padding: 0.4rem 1rem;
-    border-radius: 99px;
-    margin-bottom: 2rem;
-    background: rgba(127,109,252,0.07);
-  }
-  .hero-badge::before {
-    content: '';
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--green);
-    display: inline-block;
-    box-shadow: 0 0 6px var(--green);
-    animation: pulse 2s infinite;
-  }
+  #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 8rem 3rem 4rem; max-width: 1100px; margin: 0 auto; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; border: 1px solid rgba(127,109,252,0.3); padding: 0.4rem 1rem; border-radius: 99px; margin-bottom: 2rem; background: rgba(127,109,252,0.07); }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); display: inline-block; box-shadow: 0 0 6px var(--green); animation: pulse 2s infinite; }
   @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
-
-  .hero-name {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(3.5rem, 9vw, 7rem);
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.03em;
-    margin-bottom: 1.5rem;
-  }
-  .hero-name .highlight {
-    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .hero-tagline {
-    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-    color: var(--muted);
-    font-weight: 300;
-    max-width: 540px;
-    margin-bottom: 3rem;
-    line-height: 1.7;
-  }
-  .hero-cta {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-  .btn-primary {
-    padding: 0.85rem 2rem;
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.95rem;
-    font-weight: 500;
-    cursor: pointer;
-    text-decoration: none;
-    transition: opacity 0.2s, transform 0.2s;
-    display: inline-block;
-  }
+  .hero-name { font-family: 'Syne', sans-serif; font-size: clamp(3.5rem, 9vw, 7rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; margin-bottom: 1.5rem; }
+  .hero-name .highlight { background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-tagline { font-size: clamp(1.1rem, 2.5vw, 1.4rem); color: var(--muted); font-weight: 300; max-width: 560px; margin-bottom: 3rem; line-height: 1.7; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { padding: 0.85rem 2rem; background: var(--accent); color: #fff; border: none; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500; cursor: pointer; text-decoration: none; transition: opacity 0.2s, transform 0.2s; display: inline-block; }
   .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
-  .btn-ghost {
-    padding: 0.85rem 2rem;
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--border-hover);
-    border-radius: 8px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.95rem;
-    cursor: pointer;
-    text-decoration: none;
-    transition: border-color 0.2s, transform 0.2s;
-    display: inline-block;
-  }
+  .btn-ghost { padding: 0.85rem 2rem; background: transparent; color: var(--text); border: 1px solid var(--border-hover); border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; cursor: pointer; text-decoration: none; transition: border-color 0.2s, transform 0.2s; display: inline-block; }
   .btn-ghost:hover { border-color: var(--accent); transform: translateY(-1px); }
-
-  /* GLOW ORBS */
-  .orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    pointer-events: none;
-    z-index: 0;
-  }
-  .orb-1 {
-    width: 500px; height: 500px;
-    background: rgba(127,109,252,0.12);
-    top: -100px; right: -100px;
-  }
-  .orb-2 {
-    width: 300px; height: 300px;
-    background: rgba(192,132,252,0.08);
-    bottom: 0; left: 30%;
-  }
-
-  /* SECTION TITLES */
-  .section-header {
-    margin-bottom: 3rem;
-  }
-  .section-label {
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 0.75rem;
-    font-weight: 500;
-  }
-  .section-title {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
-
-  /* CONTAINER */
-  .container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 5rem 3rem;
-  }
-
-  /* ABOUT */
+  .orb { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
+  .orb-1 { width: 500px; height: 500px; background: rgba(127,109,252,0.12); top: -100px; right: -100px; }
+  .orb-2 { width: 300px; height: 300px; background: rgba(192,132,252,0.08); bottom: 0; left: 30%; }
+  .section-header { margin-bottom: 3rem; }
+  .section-label { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; font-weight: 500; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+  .divider { width: 60px; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); margin-top: 1rem; border-radius: 99px; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 5rem 3rem; }
   #about { background: var(--bg2); }
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5rem;
-    align-items: center;
-  }
-  .about-text p {
-    color: var(--muted);
-    font-size: 1.05rem;
-    margin-bottom: 1.2rem;
-    line-height: 1.8;
-  }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-text p { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.2rem; line-height: 1.8; }
   .about-text p strong { color: var(--text); font-weight: 500; }
-  .about-stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.2rem;
-  }
-  .stat-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.5rem;
-    transition: border-color 0.3s;
-  }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .stat-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; transition: border-color 0.3s; }
   .stat-card:hover { border-color: var(--border-hover); }
-  .stat-number {
-    font-family: 'Syne', sans-serif;
-    font-size: 2.2rem;
-    font-weight: 800;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    display: block;
-    margin-bottom: 0.25rem;
-  }
+  .stat-number { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: block; margin-bottom: 0.25rem; }
   .stat-label { font-size: 0.85rem; color: var(--muted); }
-
-  /* SKILLS */
   #skills { background: var(--bg); }
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.2rem;
-  }
-  .skill-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 1.75rem;
-    transition: border-color 0.3s, transform 0.3s;
-    position: relative;
-    overflow: hidden;
-  }
-  .skill-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, var(--accent-glow), transparent);
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+  .skill-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 1.75rem; transition: border-color 0.3s, transform 0.3s; position: relative; overflow: hidden; }
+  .skill-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, var(--accent-glow), transparent); opacity: 0; transition: opacity 0.3s; }
   .skill-card:hover { border-color: rgba(127,109,252,0.4); transform: translateY(-4px); }
   .skill-card:hover::before { opacity: 1; }
-  .skill-icon {
-    font-size: 1.8rem;
-    margin-bottom: 1rem;
-    display: block;
-  }
-  .skill-name {
-    font-family: 'Syne', sans-serif;
-    font-size: 1.05rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-  }
-  .skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-top: 0.75rem;
-  }
-  .tag {
-    font-size: 0.72rem;
-    padding: 0.25rem 0.65rem;
-    border-radius: 99px;
-    background: rgba(127,109,252,0.12);
-    color: var(--accent2);
-    border: 1px solid rgba(127,109,252,0.2);
-    letter-spacing: 0.02em;
-  }
+  .skill-icon { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+  .skill-name { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
   .skill-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
-
-  /* PROJECTS */
-  #projects { background: var(--bg2); }
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: 1.5rem;
-  }
-  .project-card {
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    overflow: hidden;
-    transition: border-color 0.3s, transform 0.3s;
-    cursor: pointer;
-  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+  .tag { font-size: 0.72rem; padding: 0.25rem 0.65rem; border-radius: 99px; background: rgba(127,109,252,0.12); color: var(--accent2); border: 1px solid rgba(127,109,252,0.2); letter-spacing: 0.02em; }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; }
+  .project-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: border-color 0.3s, transform 0.3s; }
   .project-card:hover { border-color: rgba(127,109,252,0.4); transform: translateY(-5px); }
-  .project-thumb {
-    height: 180px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 3.5rem;
-    position: relative;
-    overflow: hidden;
-  }
+  .project-thumb { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; }
   .project-thumb-1 { background: linear-gradient(135deg, #1a1050 0%, #2d1b69 100%); }
   .project-thumb-2 { background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%); }
-  .project-thumb-3 { background: linear-gradient(135deg, #1a0533 0%, #3d1a4e 100%); }
   .project-body { padding: 1.5rem; }
-  .project-type {
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 0.5rem;
-    font-weight: 500;
-  }
-  .project-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 1.25rem;
-    font-weight: 700;
-    margin-bottom: 0.6rem;
-  }
-  .project-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.2rem; }
+  .project-type { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; font-weight: 500; }
+  .project-title { font-family: 'Syne', sans-serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .project-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; }
   .project-links { display: flex; gap: 0.75rem; }
-  .project-link {
-    font-size: 0.82rem;
-    color: var(--accent);
-    text-decoration: none;
-    border: 1px solid rgba(127,109,252,0.3);
-    padding: 0.35rem 0.9rem;
-    border-radius: 6px;
-    transition: background 0.2s;
-  }
+  .project-link { font-size: 0.82rem; color: var(--accent); text-decoration: none; border: 1px solid rgba(127,109,252,0.3); padding: 0.35rem 0.9rem; border-radius: 6px; transition: background 0.2s; }
   .project-link:hover { background: rgba(127,109,252,0.12); }
-
-  /* CONTACT */
   #contact { background: var(--bg); }
-  .contact-inner {
-    max-width: 680px;
-    margin: 0 auto;
-    text-align: center;
-  }
-  .contact-inner .section-label,
-  .contact-inner .section-title { text-align: center; }
-  .contact-inner p {
-    color: var(--muted);
-    font-size: 1.05rem;
-    margin-bottom: 2.5rem;
-    line-height: 1.7;
-  }
-  .contact-links {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-bottom: 3rem;
-  }
-  .contact-link {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.85rem 1.5rem;
-    border: 1px solid var(--border-hover);
-    border-radius: 10px;
-    text-decoration: none;
-    color: var(--text);
-    font-size: 0.92rem;
-    transition: border-color 0.2s, background 0.2s;
-    background: var(--card-bg);
-  }
+  .contact-link { display: flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.5rem; border: 1px solid var(--border-hover); border-radius: 10px; text-decoration: none; color: var(--text); font-size: 0.92rem; transition: border-color 0.2s, background 0.2s; background: var(--card-bg); }
   .contact-link:hover { border-color: var(--accent); background: var(--accent-glow); }
   .contact-icon { font-size: 1.1rem; }
-
-  /* FOOTER */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 1.5rem 3rem;
-    text-align: center;
-    font-size: 0.82rem;
-    color: var(--muted);
-    background: var(--bg);
-    position: relative;
-    z-index: 1;
-  }
-
-  /* DIVIDER LINE */
-  .divider {
-    width: 60px;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    margin-top: 1rem;
-    border-radius: 99px;
-  }
-
-  /* SCROLL ANIMATIONS */
-  .fade-up {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
+  footer { border-top: 1px solid var(--border); padding: 1.5rem 3rem; text-align: center; font-size: 0.82rem; color: var(--muted); background: var(--bg); position: relative; z-index: 1; }
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
   .fade-up.visible { opacity: 1; transform: none; }
-
   @media (max-width: 768px) {
     nav { padding: 1rem 1.5rem; }
     .nav-links { display: none; }
     #hero { padding: 6rem 1.5rem 3rem; }
     .container { padding: 4rem 1.5rem; }
     .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    #contact .container > div { grid-template-columns: 1fr !important; gap: 2.5rem !important; }
   }
 </style>
 </head>
@@ -451,6 +102,7 @@
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -461,13 +113,8 @@
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
   <div class="hero-badge">Open to opportunities · 2027 Grad</div>
-  <h1 class="hero-name">
-    Hey, I'm<br />
-    <span class="highlight">Vansh Kaushik</span>
-  </h1>
-  <p class="hero-tagline">
-    B.Tech CSE (Data Science) student at SRM IST · Software Developer Intern at Zip Innovate Technology · Building smart systems at the intersection of data, cloud, and code.
-  </p>
+  <h1 class="hero-name">Hey, I'm<br /><span class="highlight">Vansh Kaushik</span></h1>
+  <p class="hero-tagline">B.Tech CSE (Data Science) student at SRM IST · Software Developer Intern at Zip Innovate Technology · Building smart systems at the intersection of data, cloud, and code.</p>
   <div class="hero-cta">
     <a href="#projects" class="btn-primary">View My Work</a>
     <a href="#contact" class="btn-ghost">Get In Touch</a>
@@ -484,33 +131,15 @@
           <h2 class="section-title">A little bit about me</h2>
           <div class="divider"></div>
         </div>
-        <p>
-          I'm <strong>Vansh Kaushik</strong>, a B.Tech Computer Science (Data Science) student at <strong>SRM IST Ghaziabad</strong>, graduating in 2027 with a CGPA of <strong>8.45/10</strong>.
-        </p>
-        <p>
-          Currently interning as a <strong>Software Developer at Zip Innovate Technology</strong>, where I build blockchain payment integrations and backend systems using Node.js and REST APIs.
-        </p>
-        <p>
-          Previously a <strong>Data Analyst Intern at Xcitium</strong>, working on cybersecurity analytics, AWS infrastructure, and threat detection. I'm passionate about data science, cloud, and building real-world impactful products.
-        </p>
+        <p>I'm <strong>Vansh Kaushik</strong>, a B.Tech Computer Science (Data Science) student at <strong>SRM IST Ghaziabad</strong>, graduating in 2027 with a CGPA of <strong>8.45/10</strong>.</p>
+        <p>Currently interning as a <strong>Software Developer at Zip Innovate Technology</strong>, where I build blockchain payment integrations and backend systems using Node.js and REST APIs.</p>
+        <p>Previously a <strong>Data Analyst Intern at Xcitium</strong>, working on cybersecurity analytics, AWS infrastructure, and threat detection. Passionate about data science, cloud, and building real-world impactful products.</p>
       </div>
       <div class="about-stats fade-up">
-        <div class="stat-card">
-          <span class="stat-number">8.45</span>
-          <span class="stat-label">CGPA at SRM IST</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-number">2+</span>
-          <span class="stat-label">Internship Experiences</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-number">2</span>
-          <span class="stat-label">Oracle &amp; NPTEL Certifications</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-number">2027</span>
-          <span class="stat-label">Expected Graduation</span>
-        </div>
+        <div class="stat-card"><span class="stat-number">8.45</span><span class="stat-label">CGPA at SRM IST</span></div>
+        <div class="stat-card"><span class="stat-number">2+</span><span class="stat-label">Internship Experiences</span></div>
+        <div class="stat-card"><span class="stat-number">2</span><span class="stat-label">Oracle &amp; NPTEL Certifications</span></div>
+        <div class="stat-card"><span class="stat-number">2027</span><span class="stat-label">Expected Graduation</span></div>
       </div>
     </div>
   </div>
@@ -529,51 +158,25 @@
         <span class="skill-icon">🐍</span>
         <div class="skill-name">Programming Languages</div>
         <p class="skill-desc">Comfortable across multiple languages for scripting, backend, web, and data workflows.</p>
-        <div class="skill-tags">
-          <span class="tag">Python</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">Java</span>
-          <span class="tag">SQL</span>
-          <span class="tag">HTML</span>
-          <span class="tag">Git</span>
-        </div>
+        <div class="skill-tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">Java</span><span class="tag">SQL</span><span class="tag">HTML</span><span class="tag">Git</span></div>
       </div>
       <div class="skill-card fade-up">
         <span class="skill-icon">⚙️</span>
         <div class="skill-name">Frameworks &amp; Libraries</div>
         <p class="skill-desc">Building robust backend services and dynamic frontends using modern frameworks.</p>
-        <div class="skill-tags">
-          <span class="tag">Node.js</span>
-          <span class="tag">Express</span>
-          <span class="tag">React.js</span>
-          <span class="tag">Spring Boot</span>
-          <span class="tag">Flutter</span>
-        </div>
+        <div class="skill-tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">React.js</span><span class="tag">Spring Boot</span><span class="tag">Flutter</span></div>
       </div>
       <div class="skill-card fade-up">
         <span class="skill-icon">☁️</span>
         <div class="skill-name">Cloud &amp; Tools</div>
         <p class="skill-desc">Deploying and managing scalable cloud infrastructure and working with modern DevOps tools.</p>
-        <div class="skill-tags">
-          <span class="tag">AWS EC2</span>
-          <span class="tag">AWS S3</span>
-          <span class="tag">IAM</span>
-          <span class="tag">REST API</span>
-          <span class="tag">GitHub</span>
-          <span class="tag">MongoDB</span>
-        </div>
+        <div class="skill-tags"><span class="tag">AWS EC2</span><span class="tag">AWS S3</span><span class="tag">IAM</span><span class="tag">REST API</span><span class="tag">GitHub</span><span class="tag">MongoDB</span></div>
       </div>
       <div class="skill-card fade-up">
         <span class="skill-icon">📊</span>
         <div class="skill-name">Data Science &amp; Analytics</div>
         <p class="skill-desc">Turning raw data into insights — from statistical analysis to ML model deployment on cloud.</p>
-        <div class="skill-tags">
-          <span class="tag">Data Analysis</span>
-          <span class="tag">Data Visualization</span>
-          <span class="tag">Statistical Analysis</span>
-          <span class="tag">Business Analytics</span>
-          <span class="tag">Excel</span>
-        </div>
+        <div class="skill-tags"><span class="tag">Data Analysis</span><span class="tag">Data Visualization</span><span class="tag">Statistical Analysis</span><span class="tag">Business Analytics</span><span class="tag">Excel</span></div>
       </div>
     </div>
   </div>
@@ -587,9 +190,8 @@
       <h2 class="section-title">Experience</h2>
       <div class="divider"></div>
     </div>
-    <div style="display:flex; flex-direction:column; gap:1.5rem;">
-
-      <div class="skill-card fade-up" style="display:grid; grid-template-columns: auto 1fr; gap:1.2rem 1.8rem; align-items:start;">
+    <div style="display:flex;flex-direction:column;gap:1.5rem;">
+      <div class="skill-card fade-up" style="display:grid;grid-template-columns:auto 1fr;gap:1.2rem 1.8rem;align-items:start;">
         <div style="width:48px;height:48px;border-radius:10px;background:rgba(127,109,252,0.15);border:1px solid rgba(127,109,252,0.3);display:flex;align-items:center;justify-content:center;font-size:1.4rem;">🔗</div>
         <div>
           <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.4rem;">
@@ -600,13 +202,10 @@
             <div style="font-size:0.8rem;color:var(--muted);white-space:nowrap;">Feb 2026 – Present</div>
           </div>
           <p style="font-size:0.9rem;color:var(--muted);line-height:1.7;margin-bottom:0.75rem;">Implemented TRC-20 USDT payment integration by connecting blockchain APIs to backend services. Built backend modules for crypto payment processing and transaction tracking. Contributed to platform security through structured database workflows for digital asset transactions.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
-            <span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">REST APIs</span><span class="tag">Blockchain</span><span class="tag">Data Analysis</span>
-          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">REST APIs</span><span class="tag">Blockchain</span><span class="tag">Data Analysis</span></div>
         </div>
       </div>
-
-      <div class="skill-card fade-up" style="display:grid; grid-template-columns: auto 1fr; gap:1.2rem 1.8rem; align-items:start;">
+      <div class="skill-card fade-up" style="display:grid;grid-template-columns:auto 1fr;gap:1.2rem 1.8rem;align-items:start;">
         <div style="width:48px;height:48px;border-radius:10px;background:rgba(192,132,252,0.12);border:1px solid rgba(192,132,252,0.25);display:flex;align-items:center;justify-content:center;font-size:1.4rem;">🛡️</div>
         <div>
           <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.4rem;">
@@ -617,12 +216,9 @@
             <div style="font-size:0.8rem;color:var(--muted);white-space:nowrap;">Dec 2025 – Jan 2026</div>
           </div>
           <p style="font-size:0.9rem;color:var(--muted);line-height:1.7;margin-bottom:0.75rem;">Performed cybersecurity case studies and analyzed threat intelligence data to identify attack patterns. Built backend services using Java (Spring Boot) for Flutter-based mobile apps. Managed AWS cloud infrastructure (EC2, S3, IAM) and optimized backend performance and database efficiency.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
-            <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">AWS</span><span class="tag">Flutter</span><span class="tag">Cybersecurity</span>
-          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">AWS</span><span class="tag">Flutter</span><span class="tag">Cybersecurity</span></div>
         </div>
       </div>
-
     </div>
   </div>
 </section>
@@ -655,7 +251,7 @@
 </section>
 
 <!-- PROJECTS -->
-<section id="projects">
+<section id="projects" style="background: var(--bg2);">
   <div class="container">
     <div class="section-header fade-up">
       <p class="section-label">My Work</p>
@@ -669,16 +265,8 @@
           <p class="project-type">Machine Learning · Healthcare</p>
           <h3 class="project-title">Diabetes Prediction ML</h3>
           <p class="project-desc">A machine learning model trained on the PIMA dataset to predict diabetes onset. Involves data preprocessing, feature engineering, and comparison of classification algorithms to maximize prediction accuracy.</p>
-          <div class="project-tags" style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.1rem;">
-            <span class="tag">Python</span>
-            <span class="tag">Scikit-learn</span>
-            <span class="tag">Pandas</span>
-            <span class="tag">PIMA Dataset</span>
-          </div>
-          <div class="project-links">
-            <a href="#" class="project-link">GitHub</a>
-            <a href="#" class="project-link">Report</a>
-          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.1rem;"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Pandas</span><span class="tag">PIMA Dataset</span></div>
+          <div class="project-links"><a href="#" class="project-link">GitHub</a><a href="#" class="project-link">Report</a></div>
         </div>
       </div>
       <div class="project-card fade-up">
@@ -687,16 +275,8 @@
           <p class="project-type">Fintech · Full Stack</p>
           <h3 class="project-title">CreatorPay</h3>
           <p class="project-desc">A payment platform built for content creators to receive payments, manage earnings, and track transactions — all in one clean dashboard. Designed with creator monetization workflows in mind.</p>
-          <div class="project-tags" style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.1rem;">
-            <span class="tag">React</span>
-            <span class="tag">Node.js</span>
-            <span class="tag">Payments API</span>
-            <span class="tag">Dashboard</span>
-          </div>
-          <div class="project-links">
-            <a href="#" class="project-link">Live Demo</a>
-            <a href="#" class="project-link">GitHub</a>
-          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.1rem;"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Payments API</span><span class="tag">Dashboard</span></div>
+          <div class="project-links"><a href="#" class="project-link">Live Demo</a><a href="#" class="project-link">GitHub</a></div>
         </div>
       </div>
     </div>
@@ -706,30 +286,48 @@
 <!-- CONTACT -->
 <section id="contact">
   <div class="container">
-    <div class="contact-inner">
-      <div class="section-header fade-up">
-        <p class="section-label">Get In Touch</p>
-        <h2 class="section-title">Let's get  work together</h2>
-        <div class="divider" style="margin: 1rem auto 0;"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;">
+      <div class="fade-up">
+        <div class="section-header">
+          <p class="section-label">Get In Touch</p>
+          <h2 class="section-title">Let's work together</h2>
+          <div class="divider"></div>
+        </div>
+        <p style="color:var(--muted);font-size:1.05rem;line-height:1.8;margin-bottom:2rem;">Have a project in mind, an opportunity to share, or just want to say hello? Fill the form and I'll get back to you as soon as possible!</p>
+        <div style="display:flex;flex-direction:column;gap:1rem;">
+          <a href="mailto:vk0350@srmist.edu.in" class="contact-link" style="justify-content:flex-start;"><span class="contact-icon">✉️</span> vk0350@srmist.edu.in</a>
+          <a href="tel:+918755158383" class="contact-link" style="justify-content:flex-start;"><span class="contact-icon">📞</span> +91 87551 58383</a>
+          <a href="https://www.linkedin.com/in/vansh-kaushik-632957346" target="_blank" class="contact-link" style="justify-content:flex-start;"><span class="contact-icon">💼</span> LinkedIn</a>
+          <a href="https://github.com/" target="_blank" class="contact-link" style="justify-content:flex-start;"><span class="contact-icon">🐙</span> GitHub</a>
+        </div>
       </div>
-      <p class="fade-up">
-        Have a project in mind, an opportunity to share, or just want to say hello? My inbox is always open. I'd love to connect!
-      </p>
-      <div class="contact-links fade-up">
-        <a href="/cdn-cgi/l/email-protection#2b5d401b181e1b6b58594642585f054e4f5e054245" class="contact-link">
-          <span class="contact-icon">✉️</span> <span class="__cf_email__" data-cfemail="a6d0cd96959396e6d5d4cbcfd5d288c3c2d388cfc8">[email&#160;protected]</span>
-        </a>
-        <a href="tel:+918755158383" class="contact-link">
-          <span class="contact-icon">📞</span> +91 87551 58383
-        </a>
-        <a href="https://github.com/" target="_blank" class="contact-link">
-          <span class="contact-icon">🐙</span> GitHub
-        </a>
-        <a href="https://www.linkedin.com/in/vansh-kaushik-632957346" target="_blank" class="contact-link">
-          <span class="contact-icon">💼</span> LinkedIn
-        </a>
+      <div class="fade-up" style="background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:2.5rem;">
+        <div id="form-success" style="display:none;text-align:center;padding:2rem 0;">
+          <div style="font-size:3rem;margin-bottom:1rem;">🎉</div>
+          <div style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:0.5rem;">Message Sent!</div>
+          <p style="color:var(--muted);font-size:0.95rem;">Thanks for reaching out. I'll reply soon.</p>
+        </div>
+        <div id="contact-form">
+          <div style="margin-bottom:1.25rem;">
+            <label style="display:block;font-size:0.82rem;color:var(--muted);margin-bottom:0.5rem;letter-spacing:0.05em;">YOUR NAME</label>
+            <input id="cf-name" type="text" placeholder="e.g. Ravi Sharma" style="width:100%;padding:0.85rem 1rem;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.95rem;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'" />
+          </div>
+          <div style="margin-bottom:1.25rem;">
+            <label style="display:block;font-size:0.82rem;color:var(--muted);margin-bottom:0.5rem;letter-spacing:0.05em;">YOUR EMAIL</label>
+            <input id="cf-email" type="email" placeholder="e.g. ravi@gmail.com" style="width:100%;padding:0.85rem 1rem;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.95rem;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'" />
+          </div>
+          <div style="margin-bottom:1.25rem;">
+            <label style="display:block;font-size:0.82rem;color:var(--muted);margin-bottom:0.5rem;letter-spacing:0.05em;">SUBJECT</label>
+            <input id="cf-subject" type="text" placeholder="e.g. Project Collaboration" style="width:100%;padding:0.85rem 1rem;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.95rem;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'" />
+          </div>
+          <div style="margin-bottom:1.75rem;">
+            <label style="display:block;font-size:0.82rem;color:var(--muted);margin-bottom:0.5rem;letter-spacing:0.05em;">MESSAGE</label>
+            <textarea id="cf-message" rows="5" placeholder="Tell me about your project or just say hi..." style="width:100%;padding:0.85rem 1rem;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.95rem;outline:none;resize:vertical;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+          </div>
+          <div id="form-error" style="display:none;color:#f87171;font-size:0.85rem;margin-bottom:1rem;">⚠️ Please fill in all fields before sending.</div>
+          <button onclick="sendMail()" style="width:100%;padding:1rem;background:var(--accent);color:#fff;border:none;border-radius:8px;font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">Send Message ✉️</button>
+        </div>
       </div>
-      <a href="/cdn-cgi/l/email-protection#b6c0dd86858386f6c5c4dbdfc5c298d3d2c398dfd8" class="btn-primary fade-up">Say Hello 👋</a>
     </div>
   </div>
 </section>
@@ -738,4 +336,101 @@
   <p>Designed &amp; built by <strong>Vansh Kaushik</strong> · 2026</p>
 </footer>
 
-<script data
+<!-- COMPOSE MODAL -->
+<div id="compose-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);z-index:999;align-items:center;justify-content:center;">
+  <div style="background:#18181f;border:1px solid rgba(127,109,252,0.3);border-radius:20px;padding:2.5rem;width:100%;max-width:560px;margin:1.5rem;position:relative;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.75rem;">
+      <div style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;">✍️ Compose Email</div>
+      <button onclick="closeCompose()" style="background:rgba(255,255,255,0.07);border:1px solid var(--border);color:var(--text);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;">✕</button>
+    </div>
+    <div id="compose-success" style="display:none;text-align:center;padding:2rem 0;">
+      <div style="font-size:3rem;margin-bottom:1rem;">📨</div>
+      <div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;">Opening Mail App...</div>
+      <p style="color:var(--muted);font-size:0.9rem;">Your default mail app will open with the message ready to send.</p>
+      <button onclick="resetCompose()" style="margin-top:1.5rem;padding:0.65rem 1.5rem;background:transparent;border:1px solid var(--border-hover);border-radius:8px;color:var(--text);cursor:pointer;font-family:'DM Sans',sans-serif;">Compose Another</button>
+    </div>
+    <div id="compose-form">
+      <div style="margin-bottom:1.1rem;">
+        <label style="display:block;font-size:0.78rem;color:var(--muted);margin-bottom:0.45rem;letter-spacing:0.05em;">TO (EMAIL ADDRESS)</label>
+        <input id="co-to" type="email" placeholder="recipient@example.com" style="width:100%;padding:0.8rem 1rem;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.92rem;outline:none;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'" />
+      </div>
+      <div style="margin-bottom:1.1rem;">
+        <label style="display:block;font-size:0.78rem;color:var(--muted);margin-bottom:0.45rem;letter-spacing:0.05em;">SUBJECT</label>
+        <input id="co-subject" type="text" placeholder="e.g. Collaboration Opportunity" style="width:100%;padding:0.8rem 1rem;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.92rem;outline:none;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'" />
+      </div>
+      <div style="margin-bottom:1.5rem;">
+        <label style="display:block;font-size:0.78rem;color:var(--muted);margin-bottom:0.45rem;letter-spacing:0.05em;">MESSAGE</label>
+        <textarea id="co-message" rows="6" placeholder="Write your message here..." style="width:100%;padding:0.8rem 1rem;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.92rem;outline:none;resize:vertical;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+      </div>
+      <div id="compose-error" style="display:none;color:#f87171;font-size:0.83rem;margin-bottom:1rem;">⚠️ Please fill in all fields.</div>
+      <div style="display:flex;gap:0.75rem;">
+        <button onclick="closeCompose()" style="flex:1;padding:0.9rem;background:transparent;border:1px solid var(--border-hover);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.92rem;cursor:pointer;">Cancel</button>
+        <button onclick="sendCompose()" style="flex:2;padding:0.9rem;background:var(--accent);color:#fff;border:none;border-radius:8px;font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;">Send Email 🚀</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING COMPOSE BUTTON -->
+<button onclick="openCompose()" title="Compose Email" style="position:fixed;bottom:2rem;right:2rem;z-index:998;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;font-size:1.5rem;cursor:pointer;box-shadow:0 4px 24px rgba(127,109,252,0.4);transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">✉️</button>
+
+<script>
+  function sendMail() {
+    const name = document.getElementById('cf-name').value.trim();
+    const email = document.getElementById('cf-email').value.trim();
+    const subject = document.getElementById('cf-subject').value.trim();
+    const message = document.getElementById('cf-message').value.trim();
+    const errorEl = document.getElementById('form-error');
+    if (!name || !email || !subject || !message) { errorEl.style.display = 'block'; return; }
+    errorEl.style.display = 'none';
+    const body = `Hi Vansh,%0A%0AMy name is ${encodeURIComponent(name)} (${encodeURIComponent(email)}).%0A%0A${encodeURIComponent(message)}%0A%0ARegards,%0A${encodeURIComponent(name)}`;
+    window.location.href = `mailto:vk0350@srmist.edu.in?subject=${encodeURIComponent(subject)}&body=${body}`;
+    document.getElementById('contact-form').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+
+  function openCompose() {
+    document.getElementById('compose-overlay').style.display = 'flex';
+  }
+  function closeCompose() {
+    document.getElementById('compose-overlay').style.display = 'none';
+    resetCompose();
+  }
+  function resetCompose() {
+    document.getElementById('co-to').value = '';
+    document.getElementById('co-subject').value = '';
+    document.getElementById('co-message').value = '';
+    document.getElementById('compose-error').style.display = 'none';
+    document.getElementById('compose-form').style.display = 'block';
+    document.getElementById('compose-success').style.display = 'none';
+  }
+  function sendCompose() {
+    const to = document.getElementById('co-to').value.trim();
+    const subject = document.getElementById('co-subject').value.trim();
+    const message = document.getElementById('co-message').value.trim();
+    const errEl = document.getElementById('compose-error');
+    if (!to || !subject || !message) { errEl.style.display = 'block'; return; }
+    errEl.style.display = 'none';
+    window.location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+    document.getElementById('compose-form').style.display = 'none';
+    document.getElementById('compose-success').style.display = 'block';
+  }
+
+  document.getElementById('compose-overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeCompose();
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+const EMAILJS_PUBLIC_KEY  = "ccg7lKQjQQvhI-vs8";
+const EMAILJS_SERVICE_ID  = "service_hm66jk9";
+const EMAILJS_TEMPLATE_ID = "template_fwgsete";
+</script>
+</body>
+</html>
